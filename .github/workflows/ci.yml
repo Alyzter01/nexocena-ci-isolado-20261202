@@ -11,8 +11,8 @@ jobs:
         run: |
           cat .ci/source.*.b64 | base64 --decode | tar -xz
           sha256sum --check .ci/source.sha256
-          # Apply the three tracked revisions over the verified source bundle.
-          git checkout HEAD -- apps/api/src/range.ts apps/api/src/server.ts tests/media-range.test.ts
+          # Apply the tracked revisions over the verified source bundle.
+          git checkout HEAD -- apps/api/src/range.ts apps/api/src/server.ts tests/media-range.test.ts README.md tests/pinned-https.test.ts
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
